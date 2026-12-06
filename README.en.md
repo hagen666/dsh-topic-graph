@@ -16,6 +16,7 @@
 - 🗺 Three views: **Overview** (stage → topic tree), **Timeline**, **Structure** — plus a workflow-run DAG
 - 🧩 **Subagent sessions** on the same map, with typed topic relations (depends / continues / contrasts / fixes / revisits …)
 - 🈶 Fully **bilingual** UI + a settings page (backend service, segmentation model, UI language)
+- 🔗 **Timeline integration** (with the official dsh-timeline installed and enabled): turns/topics labeled with their task; one-click summary into a Timeline task tree
 
 **Install**
 
@@ -250,6 +251,8 @@ icon.svg          plugin icon
 
 ## Changelog
 
+- **0.7.5** — Fix the "Write to Timeline plugin" import failure (the generated checkpoint no longer carries the `mode` field that Timeline rejects); raise the output cap to 8000 tokens and repair truncated JSON automatically.
+- **0.7.0** — Integration with the official dsh-timeline plugin — **only when Timeline is installed and enabled**: turns and topics are labeled with their owning task; a "Write to Timeline plugin" action summarizes stages → topics → subtopics into a Timeline task-tree checkpoint, writes it to the session working directory and returns the `/timeline @file` import command.
 - **0.6.57** — Settings page gains a **Check for updates** action (queries the latest npm version and copies the update command); the "Topics · Workflow" view is renamed to "Topics · Overview"; graph / timeline / workflow popovers now use an opaque light background.
 - **0.6.53** — The structure graph draws a dashed box around the agent branches of one workflow run, and hovering the box title pops a DAG preview (clickable agents).
 - **0.6.51** — The workflow view gains a "Workflow runs" block: phase-by-phase agent flow per run (`#seq` + label, click to open, token/time totals).
